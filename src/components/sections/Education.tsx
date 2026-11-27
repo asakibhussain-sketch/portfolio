@@ -1,12 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { GraduationCap, Award, Trophy, ZoomIn, Eye, CheckCircle2 } from "lucide-react";
+import { GraduationCap, Award, Trophy, ZoomIn, Eye, CheckCircle2, ChevronDown, ChevronUp } from "lucide-react";
 import { education, certifications, achievements } from "@/data/portfolio";
 import CertificateModal, { CertificateModalData } from "@/components/CertificateModal";
 
 export default function Education() {
   const [selectedCert, setSelectedCert] = useState<CertificateModalData | null>(null);
+  const [showAllCertificates, setShowAllCertificates] = useState(false);
+  const INITIAL_CERTS_COUNT = 2;
+
+  const certAchievements = achievements.filter((a) => Boolean(a.image));
+  const otherAchievements = achievements.filter((a) => !a.image);
+  const visibleCertAchievements = showAllCertificates
+    ? certAchievements
+    : certAchievements.slice(0, INITIAL_CERTS_COUNT);
 
   return (
     <section
@@ -141,9 +149,7 @@ export default function Education() {
 
           <div className="space-y-5">
             {/* Achievements with side certificate images */}
-            {achievements
-              .filter((a) => Boolean(a.image))
-              .map((achievement) => (
+            {visibleCertAchievements.map((achievement) => (
                 <div
                   key={achievement.id}
                   className="liquid-glass-card rounded-2xl p-6 sm:p-7"
@@ -247,11 +253,33 @@ export default function Education() {
                 </div>
               ))}
 
+            {/* Show More / Show Less Certificates */}
+            {certAchievements.length > INITIAL_CERTS_COUNT && (
+              <div className="flex justify-center pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowAllCertificates((prev) => !prev)}
+                  className="liquid-btn-secondary inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 cursor-pointer transition-all duration-300"
+                  aria-expanded={showAllCertificates}
+                >
+                  {showAllCertificates ? (
+                    <>
+                      <span>Show Less</span>
+                      <ChevronUp className="w-4 h-4 text-blue-600 dark:text-sky-400" />
+                    </>
+                  ) : (
+                    <>
+                      <span>Show More Certificates ({certAchievements.length - INITIAL_CERTS_COUNT} more)</span>
+                      <ChevronDown className="w-4 h-4 text-blue-600 dark:text-sky-400" />
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
+
             {/* Other achievements in 2-column grid */}
             <div className="grid sm:grid-cols-2 gap-4 pt-1">
-              {achievements
-                .filter((a) => !a.image)
-                .map((achievement) => (
+              {otherAchievements.map((achievement) => (
                   <div
                     key={achievement.id}
                     className="liquid-glass-card rounded-2xl p-5 sm:p-6"

@@ -1,12 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Briefcase, ZoomIn, Eye, CheckCircle2 } from "lucide-react";
+import { Briefcase, ZoomIn, Eye, CheckCircle2, ChevronDown, ChevronUp } from "lucide-react";
 import { experience } from "@/data/portfolio";
 import CertificateModal, { CertificateModalData } from "@/components/CertificateModal";
 
 export default function Experience() {
   const [selectedCert, setSelectedCert] = useState<CertificateModalData | null>(null);
+  const [showAll, setShowAll] = useState(false);
+  const INITIAL_COUNT = 2;
+  const visibleExperience = showAll ? experience : experience.slice(0, INITIAL_COUNT);
 
   return (
     <section
@@ -41,7 +44,7 @@ export default function Experience() {
             aria-hidden="true"
           />
 
-          {experience.map((job) => (
+          {visibleExperience.map((job) => (
             <article
               key={job.id}
               className="relative sm:pl-16 group"
@@ -174,6 +177,30 @@ export default function Experience() {
               </div>
             </article>
           ))}
+
+          {/* Show More / Show Less Toggle Button */}
+          {experience.length > INITIAL_COUNT && (
+            <div className="flex justify-center pt-2 sm:pl-16">
+              <button
+                type="button"
+                onClick={() => setShowAll((prev) => !prev)}
+                className="liquid-btn-secondary inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 cursor-pointer transition-all duration-300"
+                aria-expanded={showAll}
+              >
+                {showAll ? (
+                  <>
+                    <span>Show Less</span>
+                    <ChevronUp className="w-4 h-4 text-blue-600 dark:text-sky-400" />
+                  </>
+                ) : (
+                  <>
+                    <span>Show More Internships ({experience.length - INITIAL_COUNT} more)</span>
+                    <ChevronDown className="w-4 h-4 text-blue-600 dark:text-sky-400" />
+                  </>
+                )}
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
