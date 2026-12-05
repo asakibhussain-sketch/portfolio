@@ -245,6 +245,18 @@ export const skills: SkillCategory[] = [
 // ─────────────────────────────────────────────────────────
 export const projects: Project[] = [
   {
+    id: "codesnap",
+    name: "CodeSnap — Code Visualizer & Live IDE",
+    description:
+      "An interactive coding workspace that turns programs into flowcharts and step-by-step execution traces, with a live editor, console input, terminal, and support for multiple programming languages.",
+    language: "Python",
+    tags: ["Python", "FastAPI", "React", "Vite", "WebSockets", "Code Visualization"],
+    stars: 0,
+    githubUrl: "https://github.com/asakibhussain-sketch/CodeSnap---Turn-code-into-visual-stories",
+    demoUrl: "https://codesnap-deploy-inspect.vercel.app",
+    featured: true,
+  },
+  {
     id: "visionai",
     name: "VisionAI — AI Model Hub",
     description:
