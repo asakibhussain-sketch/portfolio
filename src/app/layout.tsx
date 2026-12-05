@@ -60,9 +60,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} scroll-smooth`} suppressHydrationWarning>
-      <body className="bg-slate-50/50 dark:bg-[#070b14] text-slate-900 dark:text-slate-100 font-sans antialiased transition-colors duration-500 relative min-h-screen">
+      <body className="bg-[#eef3fb] dark:bg-[#070b14] text-slate-900 dark:text-slate-100 font-sans antialiased transition-colors duration-500 relative min-h-screen">
         <LiquidBackground />
-        {children}
+        <div className="portfolio-shell relative mx-2 my-2 min-h-[calc(100vh-1rem)] rounded-[28px] border border-white/55 dark:border-white/10">
+          {children}
+        </div>
       </body>
     </html>
   );

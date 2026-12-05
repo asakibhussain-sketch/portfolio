@@ -3,20 +3,19 @@
 export default function LiquidBackground() {
   return (
     <div
-      className="fixed inset-0 pointer-events-none -z-10 overflow-hidden"
+      className="ambient-background fixed inset-0 pointer-events-none -z-10 overflow-hidden"
       aria-hidden="true"
     >
-      {/* Base ambient tint */}
-      <div className="absolute inset-0 bg-slate-50/70 dark:bg-[#070b14] transition-colors duration-500" />
+      <div className="absolute inset-0 bg-[#eef3fb] dark:bg-[#070b14] transition-colors duration-700" />
 
-      {/* Floating Liquid Glow Orbs */}
-      <div className="absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full bg-gradient-to-br from-cyan-400/30 to-blue-500/25 dark:from-sky-500/15 dark:to-blue-600/15 blur-[120px] animate-fluid-1" />
+      {/* Slow, soft color fields create the floating blurred backdrop. */}
+      <div className="ambient-orb ambient-orb-cyan absolute -left-[18rem] -top-[17rem] h-[38rem] w-[38rem] rounded-full bg-cyan-400/35 dark:bg-sky-500/20 blur-[110px] animate-fluid-1" />
+      <div className="ambient-orb ambient-orb-violet absolute -right-[18rem] top-[8%] h-[42rem] w-[42rem] rounded-full bg-violet-400/30 dark:bg-violet-600/20 blur-[130px] animate-fluid-2" />
+      <div className="ambient-orb ambient-orb-amber absolute -left-[10rem] top-[48%] h-[34rem] w-[34rem] rounded-full bg-amber-300/30 dark:bg-orange-500/15 blur-[120px] animate-fluid-3" />
+      <div className="ambient-orb ambient-orb-blue absolute -bottom-[22rem] right-[12%] h-[44rem] w-[44rem] rounded-full bg-blue-400/30 dark:bg-cyan-700/20 blur-[140px] animate-fluid-4" />
 
-      <div className="absolute top-1/4 -right-40 w-[650px] h-[650px] rounded-full bg-gradient-to-bl from-indigo-400/25 to-purple-500/20 dark:from-indigo-600/15 dark:to-violet-700/15 blur-[140px] animate-fluid-2" />
-
-      <div className="absolute top-2/3 -left-20 w-[550px] h-[550px] rounded-full bg-gradient-to-tr from-sky-300/25 to-teal-400/20 dark:from-cyan-700/15 dark:to-teal-800/12 blur-[130px] animate-fluid-3" />
-
-      <div className="absolute -bottom-32 right-1/4 w-[700px] h-[700px] rounded-full bg-gradient-to-tl from-blue-400/25 to-fuchsia-400/18 dark:from-blue-700/14 dark:to-purple-900/15 blur-[150px] animate-fluid-1" />
+      <div className="ambient-grain absolute inset-0" />
+      <div className="ambient-vignette absolute inset-0" />
     </div>
   );
 }
