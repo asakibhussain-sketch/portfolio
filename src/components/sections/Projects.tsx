@@ -10,8 +10,10 @@ const languageColors: Record<string, string> = {
 };
 
 export default function Projects() {
-  const featured = projects.filter((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
+  const orderedProjects = [
+    ...projects.filter((project) => project.featured),
+    ...projects.filter((project) => !project.featured),
+  ];
 
   return (
     <section
@@ -33,13 +35,13 @@ export default function Projects() {
               id="projects-heading"
               className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white"
             >
-              Featured Projects
+              Projects
             </h2>
           </div>
         </div>
 
         <p className="text-sm text-slate-500 dark:text-slate-400 mb-10 ml-0 sm:ml-14">
-          Explore public repositories and deployed AI platforms on{" "}
+          A selection of projects, experiments, and deployed applications. Explore more on{" "}
           <a
             href="https://github.com/asakibhussain-sketch"
             target="_blank"
@@ -50,16 +52,8 @@ export default function Projects() {
           </a>
         </p>
 
-        {/* Featured projects (larger cards) */}
-        <div className="grid sm:grid-cols-2 gap-6 mb-6">
-          {featured.map((project) => (
-            <ProjectCard key={project.id} project={project} featured />
-          ))}
-        </div>
-
-        {/* Other projects */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {rest.map((project) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+          {orderedProjects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
         </div>
@@ -68,21 +62,15 @@ export default function Projects() {
   );
 }
 
-function ProjectCard({
-  project,
-  featured = false,
-}: {
-  project: (typeof projects)[0];
-  featured?: boolean;
-}) {
+function ProjectCard({ project }: { project: (typeof projects)[0] }) {
   const colorClass =
     languageColors[project.language] ??
     "bg-slate-500/15 text-slate-700 dark:text-slate-300 border border-slate-500/20";
 
   return (
     <article
-      className={`liquid-glass-card rounded-2xl flex flex-col group ${
-        featured ? "p-6 sm:p-7" : "p-5"
+      className={`liquid-glass-card rounded-2xl flex flex-col group p-5 min-w-0 ${
+        project.featured ? "ring-1 ring-blue-500/15 dark:ring-sky-400/15" : ""
       }`}
       aria-label={project.name}
     >
@@ -91,14 +79,12 @@ function ProjectCard({
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-8 h-8 rounded-lg liquid-glass-subtle flex items-center justify-center shrink-0">
             <FolderGit2
-              className={`text-blue-600 dark:text-sky-400 shrink-0 ${featured ? "w-4.5 h-4.5" : "w-4 h-4"}`}
+              className="w-4 h-4 text-blue-600 dark:text-sky-400 shrink-0"
               aria-hidden="true"
             />
           </div>
           <h3
-            className={`font-bold text-slate-900 dark:text-white leading-snug truncate ${
-              featured ? "text-base sm:text-lg" : "text-sm"
-            }`}
+            className="font-bold text-sm text-slate-900 dark:text-white leading-snug line-clamp-2"
           >
             {project.name}
           </h3>
@@ -130,9 +116,7 @@ function ProjectCard({
 
       {/* Description */}
       <p
-        className={`text-slate-600 dark:text-slate-300 leading-relaxed flex-1 mb-4 ${
-          featured ? "text-sm" : "text-xs"
-        }`}
+        className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed flex-1 mb-4"
       >
         {project.description}
       </p>
@@ -141,7 +125,7 @@ function ProjectCard({
       <div className="mt-auto space-y-3 pt-3 border-t border-white/40 dark:border-white/5">
         {/* Tags */}
         <div className="flex flex-wrap gap-1.5">
-          {project.tags.slice(0, featured ? 5 : 3).map((tag) => (
+          {project.tags.slice(0, 3).map((tag) => (
             <span
               key={tag}
               className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium liquid-glass-subtle text-slate-600 dark:text-slate-300"
